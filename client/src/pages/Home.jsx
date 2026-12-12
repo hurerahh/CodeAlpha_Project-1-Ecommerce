@@ -1,5 +1,28 @@
 
+import ProductCard from "../components/ProductCard";
+import CategoryCard from "../components/CategoryCard";
+import products from "../data/products";
+
 function Home() {
+
+  const categories = [
+    {
+      id: 1,
+      name: "Electronics",
+      image: "https://images.unsplash.com/photo-1498049794561-7780e7231661?w=600"
+    },
+    {
+      id: 2,
+      name: "Fashion",
+      image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600"
+    },
+    {
+      id: 3,
+      name: "Accessories",
+      image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600"
+    }
+  ];
+
   return (
     <main>
 
@@ -21,9 +44,12 @@ function Home() {
               Find everything you need in one place.
             </p>
 
-            <button className="mt-8 bg-blue-700 text-white px-8 py-3 rounded-lg hover:bg-blue-800 transition">
+            <a
+              href="#products"
+              className="inline-block mt-8 bg-blue-700 text-white px-8 py-3 rounded-lg hover:bg-blue-800 transition"
+            >
               Shop Now
-            </button>
+            </a>
           </div>
 
           <div className="w-full md:w-1/2">
@@ -35,6 +61,62 @@ function Home() {
           </div>
 
         </div>
+      </section>
+
+      {/* Categories Section */}
+      <section id="categories" className="max-w-7xl mx-auto px-6 py-16">
+
+        <div className="text-center mb-10">
+          <h2 className="text-3xl font-bold text-gray-900">
+            Shop by Category
+          </h2>
+
+          <p className="text-gray-500 mt-2">
+            Explore our popular categories
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+
+          {categories.map((category) => (
+            <CategoryCard
+              key={category.id}
+              category={category}
+            />
+          ))}
+
+        </div>
+
+      </section>
+
+      {/* Products Section */}
+      <section id="products" className="bg-gray-50 py-16">
+
+        <div className="max-w-7xl mx-auto px-6">
+
+          <div className="text-center mb-10">
+            <h2 className="text-3xl font-bold text-gray-900">
+              Featured Products
+            </h2>
+
+            <p className="text-gray-500 mt-2">
+              Check out our latest products
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+            {products.map((product) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+              />
+            ))}
+
+          </div>
+
+        </div>
+
       </section>
 
     </main>
