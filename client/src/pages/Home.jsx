@@ -1,29 +1,39 @@
 
 function Home() {
   return (
-    <main className="home">
-        <div className="bg-emerald-100 text-emerald-900 p-4 rounded-xl font-bold">
-  Tailwind CSS is working successfully!
-</div>
-      <section className="hero">
-        <h1>Welcome to CodeAlpha Store</h1>
+    <main>
 
-        <p>
-          Discover amazing products at
-          affordable prices.
-        </p>
+      {/* Hero Section */}
+      <section className="bg-blue-50">
+        <div className="max-w-7xl mx-auto px-6 py-20 flex flex-col md:flex-row items-center justify-between gap-10">
 
-        <button>Explore Products</button>
-      </section>
+          <div className="max-w-xl">
+            <p className="text-blue-700 font-semibold mb-4">
+              Welcome to CodeAlpha Store
+            </p>
 
-      <section className="categories">
-        <h2>Our Categories</h2>
+            <h2 className="text-4xl md:text-6xl font-bold text-gray-900 leading-tight">
+              Discover Your Next Favorite Product
+            </h2>
 
-        <div className="category-list">
-          <div className="category">Electronics</div>
-          <div className="category">Fashion</div>
-          <div className="category">Shoes</div>
-          <div className="category">Accessories</div>
+            <p className="text-gray-600 mt-6 text-lg">
+              Explore quality products at great prices.
+              Find everything you need in one place.
+            </p>
+
+            <button className="mt-8 bg-blue-700 text-white px-8 py-3 rounded-lg hover:bg-blue-800 transition">
+              Shop Now
+            </button>
+          </div>
+
+          <div className="w-full md:w-1/2">
+            <img
+              src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=900"
+              alt="Modern shopping store"
+              className="w-full h-80 object-cover rounded-2xl shadow-lg"
+            />
+          </div>
+
         </div>
       </section>
 
