@@ -2,7 +2,9 @@
 function Home() {
   return (
     <main className="home">
-
+        <div className="bg-emerald-100 text-emerald-900 p-4 rounded-xl font-bold">
+  Tailwind CSS is working successfully!
+</div>
       <section className="hero">
         <h1>Welcome to CodeAlpha Store</h1>
 
