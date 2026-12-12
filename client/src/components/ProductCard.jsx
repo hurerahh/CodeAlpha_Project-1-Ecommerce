@@ -1,13 +1,17 @@
 
+import { Link } from "react-router-dom";
+
 function ProductCard({ product }) {
   return (
     <div className="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition">
 
-      <img
-        src={product.image}
-        alt={product.name}
-        className="w-full h-56 object-cover"
-      />
+      <Link to={`/product/${product.id}`}>
+        <img
+          src={product.image}
+          alt={product.name}
+          className="w-full h-56 object-cover cursor-pointer"
+        />
+      </Link>
 
       <div className="p-5">
 
@@ -15,9 +19,11 @@ function ProductCard({ product }) {
           {product.category}
         </p>
 
-        <h3 className="text-lg font-bold text-gray-900 mt-2">
-          {product.name}
-        </h3>
+        <Link to={`/product/${product.id}`}>
+          <h3 className="text-lg font-bold text-gray-900 mt-2 hover:text-blue-700">
+            {product.name}
+          </h3>
+        </Link>
 
         <div className="flex items-center justify-between mt-4">
 
