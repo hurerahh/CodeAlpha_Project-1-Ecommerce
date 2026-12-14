@@ -1,10 +1,34 @@
 
-import { createContext, useContext, useState } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
 
 const CartContext = createContext();
 
 export function CartProvider({ children }) {
-  const [cartItems, setCartItems] = useState([]);
+
+  // Load saved cart when the app starts
+  const [cartItems, setCartItems] = useState(() => {
+    try {
+      const savedCart = localStorage.getItem("codealpha-cart");
+
+      return savedCart ? JSON.parse(savedCart) : [];
+    } catch (error) {
+      console.error("Error loading cart:", error);
+      return [];
+    }
+  });
+
+  // Save cart whenever cartItems change
+  useEffect(() => {
+    localStorage.setItem(
+      "codealpha-cart",
+      JSON.stringify(cartItems)
+    );
+  }, [cartItems]);
 
   // Add product to cart
   const addToCart = (product) => {
