@@ -1,7 +1,10 @@
 
 import { Link } from "react-router-dom";
+import { useCart } from "../context/CartContext";
 
 function ProductCard({ product }) {
+  const { addToCart } = useCart();
+
   return (
     <div className="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition">
 
@@ -31,7 +34,10 @@ function ProductCard({ product }) {
             ${product.price}
           </p>
 
-          <button className="bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-800 transition">
+          <button
+            onClick={() => addToCart(product)}
+            className="bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-800 transition"
+          >
             Add to Cart
           </button>
 

@@ -1,9 +1,11 @@
 
 import { Link, useParams } from "react-router-dom";
+import { useCart } from "../context/CartContext";
 import products from "../data/products";
 
 function ProductDetails() {
   const { id } = useParams();
+  const { addToCart } = useCart();
 
   const product = products.find(
     (item) => item.id === Number(id)
@@ -16,10 +18,7 @@ function ProductDetails() {
           Product Not Found
         </h2>
 
-        <Link
-          to="/"
-          className="inline-block mt-6 text-blue-700 hover:underline"
-        >
+        <Link to="/" className="inline-block mt-6 text-blue-700 hover:underline">
           Back to Home
         </Link>
       </main>
@@ -29,10 +28,7 @@ function ProductDetails() {
   return (
     <main className="max-w-7xl mx-auto px-6 py-12">
 
-      <Link
-        to="/"
-        className="text-blue-700 hover:underline"
-      >
+      <Link to="/" className="text-blue-700 hover:underline">
         ← Back to Products
       </Link>
 
@@ -66,7 +62,10 @@ function ProductDetails() {
             style, quality and value at CodeAlpha Store.
           </p>
 
-          <button className="mt-8 bg-blue-700 text-white px-8 py-3 rounded-lg hover:bg-blue-800 transition">
+          <button
+            onClick={() => addToCart(product)}
+            className="mt-8 bg-blue-700 text-white px-8 py-3 rounded-lg hover:bg-blue-800 transition"
+          >
             Add to Cart
           </button>
 
