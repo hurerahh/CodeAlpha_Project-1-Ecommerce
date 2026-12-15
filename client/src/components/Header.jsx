@@ -8,7 +8,7 @@ function Header({ storeName }) {
   const { user, isAuthenticated, logout } = useAuth();
 
   return (
-    <header className="bg-white shadow-sm">
+    <header className="bg-white shadow-sm sticky top-0 z-50">
       <nav className="max-w-7xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
 
         <Link to="/" className="text-2xl font-bold text-blue-700">
@@ -17,9 +17,9 @@ function Header({ storeName }) {
 
         <div className="hidden md:flex items-center gap-8 text-gray-600">
           <Link to="/" className="hover:text-blue-700">Home</Link>
-          <a href="/#categories" className="hover:text-blue-700">Categories</a>
-          <a href="/#products" className="hover:text-blue-700">Products</a>
-          <a href="/#contact" className="hover:text-blue-700">Contact</a>
+          <Link to="/#categories" className="hover:text-blue-700">Categories</Link>
+          <Link to="/#products" className="hover:text-blue-700">Products</Link>
+          <Link to="/#contact" className="hover:text-blue-700">Contact</Link>
         </div>
 
         <div className="flex items-center gap-3">
@@ -39,17 +39,11 @@ function Header({ storeName }) {
             </>
           ) : (
             <>
-              <Link
-                to="/login"
-                className="text-blue-700 hover:underline"
-              >
+              <Link to="/login" className="text-blue-700 hover:underline">
                 Login
               </Link>
 
-              <Link
-                to="/register"
-                className="text-blue-700 hover:underline"
-              >
+              <Link to="/register" className="text-blue-700 hover:underline">
                 Register
               </Link>
             </>

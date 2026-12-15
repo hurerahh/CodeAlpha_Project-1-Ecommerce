@@ -1,10 +1,12 @@
 
 import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import ProductCard from "../components/ProductCard";
 import CategoryCard from "../components/CategoryCard";
 import api from "../services/api";
 
 function Home() {
+  const location = useLocation();
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -51,6 +53,19 @@ function Home() {
     fetchProducts();
   }, []);
 
+   useEffect(() => {
+  if (!location.hash) return;
+
+  const sectionId = location.hash.substring(1);
+
+  requestAnimationFrame(() => {
+    document.getElementById(sectionId)?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  });
+}, [location]);
+
   return (
     <main>
       {/* Hero Section */}
@@ -89,7 +104,7 @@ function Home() {
       </section>
 
       {/* Categories Section */}
-      <section id="categories" className="max-w-7xl mx-auto px-6 py-16">
+      <section id="categories" className="max-w-7xl mx-auto px-6 py-16 scroll-mt-24">
         <div className="text-center mb-10">
           <h2 className="text-3xl font-bold text-gray-900">
             Shop by Category
@@ -112,7 +127,7 @@ function Home() {
 
       {/* Products Section */}
       <section id="products" className="bg-gray-50 py-16">
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="bg-gray-50 py-16 scroll-mt-24">
           <div className="text-center mb-10">
             <h2 className="text-3xl font-bold text-gray-900">
               Featured Products
