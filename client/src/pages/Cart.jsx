@@ -8,19 +8,34 @@ function Cart() {
     updateQuantity,
     removeFromCart,
     cartTotal,
+    loading,
+    error,
   } = useCart();
+
+  const handleQuantityChange = async (id, quantity) => {
+    if (quantity < 1) return;
+
+    await updateQuantity(id, quantity);
+  };
 
   return (
     <main className="max-w-7xl mx-auto px-6 py-12">
-
       <h1 className="text-3xl font-bold text-gray-900 mb-8">
         Shopping Cart
       </h1>
 
-      {cartItems.length === 0 ? (
+      {loading ? (
+        <p className="text-center py-10 text-gray-500">
+          Loading your cart...
+        </p>
+      ) : error ? (
+        <p className="bg-red-100 text-red-700 p-4 rounded-lg mb-6">
+          {error}
+        </p>
+      ) : null}
 
+      {cartItems.length === 0 && !loading ? (
         <div className="text-center py-16 bg-gray-50 rounded-xl">
-
           <h2 className="text-2xl font-bold text-gray-800">
             Your Cart is Empty
           </h2>
@@ -35,23 +50,15 @@ function Cart() {
           >
             Continue Shopping
           </Link>
-
         </div>
-
-      ) : (
-
+      ) : cartItems.length > 0 ? (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-
-          {/* Cart Items */}
           <div className="lg:col-span-2 space-y-5">
-
             {cartItems.map((item) => (
-
               <div
-                key={item.id}
+                key={item._id}
                 className="bg-white border border-gray-200 rounded-xl p-4 flex flex-col sm:flex-row gap-5"
               >
-
                 <img
                   src={item.image}
                   alt={item.name}
@@ -59,7 +66,6 @@ function Cart() {
                 />
 
                 <div className="flex-1">
-
                   <h2 className="text-lg font-bold text-gray-900">
                     {item.name}
                   </h2>
@@ -69,16 +75,23 @@ function Cart() {
                   </p>
 
                   <p className="text-blue-700 font-bold mt-3">
-                    ${item.price.toFixed(2)}
+                    ${Number(item.price).toFixed(2)}
+                  </p>
+
+                  <p className="text-sm text-gray-500 mt-2">
+                    Available Stock: {item.stock}
                   </p>
 
                   <div className="flex flex-wrap items-center gap-3 mt-4">
-
                     <button
+                      disabled={item.quantity <= 1}
                       onClick={() =>
-                        updateQuantity(item.id, item.quantity - 1)
+                        handleQuantityChange(
+                          item._id,
+                          item.quantity - 1
+                        )
                       }
-                      className="bg-gray-200 px-3 py-1 rounded"
+                      className="bg-gray-200 px-3 py-1 rounded disabled:opacity-40"
                     >
                       -
                     </button>
@@ -88,38 +101,35 @@ function Cart() {
                     </span>
 
                     <button
+                      disabled={item.quantity >= item.stock}
                       onClick={() =>
-                        updateQuantity(item.id, item.quantity + 1)
+                        handleQuantityChange(
+                          item._id,
+                          item.quantity + 1
+                        )
                       }
-                      className="bg-gray-200 px-3 py-1 rounded"
+                      className="bg-gray-200 px-3 py-1 rounded disabled:opacity-40"
                     >
                       +
                     </button>
 
                     <button
-                      onClick={() => removeFromCart(item.id)}
+                      onClick={() => removeFromCart(item._id)}
                       className="text-red-600 hover:text-red-800 ml-2"
                     >
                       Remove
                     </button>
-
                   </div>
-
                 </div>
 
                 <div className="font-bold text-gray-900">
                   ${(item.price * item.quantity).toFixed(2)}
                 </div>
-
               </div>
-
             ))}
-
           </div>
 
-          {/* Order Summary */}
           <div className="bg-gray-50 rounded-xl p-6 h-fit">
-
             <h2 className="text-xl font-bold text-gray-900">
               Order Summary
             </h2>
@@ -156,13 +166,9 @@ function Cart() {
             >
               Continue Shopping
             </Link>
-
           </div>
-
         </div>
-
-      )}
-
+      ) : null}
     </main>
   );
 }

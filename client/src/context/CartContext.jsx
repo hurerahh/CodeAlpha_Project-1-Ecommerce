@@ -6,65 +6,136 @@ import {
   useState,
 } from "react";
 
+import api from "../services/api";
+import { useAuth } from "./AuthContext";
+
 const CartContext = createContext();
 
 export function CartProvider({ children }) {
+  const { token, isAuthenticated } = useAuth();
 
-  // Load saved cart when the app starts
-  const [cartItems, setCartItems] = useState(() => {
-    try {
-      const savedCart = localStorage.getItem("codealpha-cart");
+  const [cartItems, setCartItems] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-      return savedCart ? JSON.parse(savedCart) : [];
-    } catch (error) {
-      console.error("Error loading cart:", error);
-      return [];
+  // Load cart from MongoDB
+  const fetchCart = async () => {
+    if (!isAuthenticated) {
+      setCartItems([]);
+      return;
     }
-  });
 
-  // Save cart whenever cartItems change
-  useEffect(() => {
-    localStorage.setItem(
-      "codealpha-cart",
-      JSON.stringify(cartItems)
-    );
-  }, [cartItems]);
+    try {
+      setLoading(true);
+      setError("");
 
-  // Add product to cart
-  const addToCart = (product) => {
-    setCartItems((previousItems) => {
-      const existingProduct = previousItems.find(
-        (item) => item.id === product.id
+      const response = await api.get("/cart");
+
+      const items = response.data.cart.items.map((item) => ({
+        ...item.product,
+        id: item.product._id,
+        _id: item.product._id,
+        quantity: item.quantity,
+      }));
+
+      setCartItems(items);
+    } catch (error) {
+      setError(
+        error.response?.data?.message || "Unable to load cart"
       );
-
-      if (existingProduct) {
-        return previousItems.map((item) =>
-          item.id === product.id
-            ? { ...item, quantity: item.quantity + 1 }
-            : item
-        );
-      }
-
-      return [...previousItems, { ...product, quantity: 1 }];
-    });
+    } finally {
+      setLoading(false);
+    }
   };
 
-  // Update product quantity
-  const updateQuantity = (id, quantity) => {
-    setCartItems((previousItems) =>
-      previousItems.map((item) =>
-        item.id === id
-          ? { ...item, quantity: Math.max(1, quantity) }
-          : item
-      )
-    );
+  useEffect(() => {
+    fetchCart();
+  }, [token]);
+
+  // Add product to MongoDB cart
+  const addToCart = async (product) => {
+    try {
+      setError("");
+
+      const response = await api.post("/cart/add", {
+        productId: product._id || product.id,
+        quantity: 1,
+      });
+
+      const items = response.data.cart.items.map((item) => ({
+        ...item.product,
+        id: item.product._id,
+        _id: item.product._id,
+        quantity: item.quantity,
+      }));
+
+      setCartItems(items);
+
+      return { success: true };
+    } catch (error) {
+      const message =
+        error.response?.data?.message || "Unable to add product";
+
+      setError(message);
+
+      return { success: false, message };
+    }
   };
 
-  // Remove product from cart
-  const removeFromCart = (id) => {
-    setCartItems((previousItems) =>
-      previousItems.filter((item) => item.id !== id)
-    );
+  // Update quantity in MongoDB
+  const updateQuantity = async (id, quantity) => {
+    try {
+      setError("");
+
+      const response = await api.put(`/cart/update/${id}`, {
+        quantity,
+      });
+
+      const items = response.data.cart.items.map((item) => ({
+        ...item.product,
+        id: item.product._id,
+        _id: item.product._id,
+        quantity: item.quantity,
+      }));
+
+      setCartItems(items);
+
+      return { success: true };
+    } catch (error) {
+      const message =
+        error.response?.data?.message || "Unable to update quantity";
+
+      setError(message);
+
+      return { success: false, message };
+    }
+  };
+
+  // Remove product from MongoDB cart
+  const removeFromCart = async (id) => {
+    try {
+      setError("");
+
+      const response = await api.delete(`/cart/remove/${id}`);
+
+      const items = response.data.cart.items.map((item) => ({
+        ...item.product,
+        id: item.product._id,
+        _id: item.product._id,
+        quantity: item.quantity,
+      }));
+
+      setCartItems(items);
+
+      return { success: true };
+    } catch (error) {
+      const message =
+        error.response?.data?.message || "Unable to remove product";
+
+      setError(message);
+
+      return { success: false, message };
+    }
   };
 
   // Calculate total quantity
@@ -83,9 +154,12 @@ export function CartProvider({ children }) {
     <CartContext.Provider
       value={{
         cartItems,
+        loading,
+        error,
         addToCart,
         updateQuantity,
         removeFromCart,
+        fetchCart,
         cartCount,
         cartTotal,
       }}

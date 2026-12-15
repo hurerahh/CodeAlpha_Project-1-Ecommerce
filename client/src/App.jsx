@@ -9,36 +9,46 @@ import ProductDetails from "./pages/ProductDetails";
 import Cart from "./pages/Cart";
 
 import { CartProvider } from "./context/CartContext";
+import { AuthProvider } from "./context/AuthContext";
+
+import Login from "./pages/Login";
+import Register from "./pages/Register";
 
 function App() {
   return (
-    <CartProvider>
-      <div>
-        <Header storeName="CodeAlpha Store" />
+    <AuthProvider>
+      <CartProvider>
+        <div>
+          <Header storeName="CodeAlpha Store" />
 
-        <Routes>
-          <Route path="/" element={<Home />} />
+          <Routes>
+            <Route path="/" element={<Home />} />
 
-          <Route
-            path="/product/:id"
-            element={<ProductDetails />}
-          />
+            <Route
+              path="/product/:id"
+              element={<ProductDetails />}
+            />
 
-          <Route path="/cart" element={<Cart />} />
+            <Route path="/cart" element={<Cart />} />
 
-          <Route
-            path="*"
-            element={
-              <div className="text-center py-20 text-2xl font-bold">
-                Page Not Found
-              </div>
-            }
-          />
-        </Routes>
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
 
-        <Footer year={2026} />
-      </div>
-    </CartProvider>
+            <Route
+              path="*"
+              element={
+                <div className="text-center py-20 text-2xl font-bold">
+                  Page Not Found
+                </div>
+              }
+            />
+            
+          </Routes>
+
+          <Footer year={2026} />
+        </div>
+      </CartProvider>
+    </AuthProvider>
   );
 }
 
