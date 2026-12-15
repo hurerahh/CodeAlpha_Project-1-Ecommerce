@@ -9,6 +9,8 @@ import connectDB from "./config/db.js";
 
 import productRoutes from "./routes/productRoutes.js";
 
+import authRoutes from "./routes/authRoutes.js";
+
 dotenv.config();
 
 const app = express();
@@ -18,6 +20,7 @@ app.use(cors());
 app.use(express.json());
 
 app.use("/api/products", productRoutes);
+app.use("/api/auth", authRoutes);
 
 // Health Check API
 app.get("/api/health", (req, res) => {
