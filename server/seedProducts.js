@@ -83,7 +83,7 @@ const products = [
   },
   {
     name: "Office Chair",
-    category: "Home & Kitchen",
+    category: "Home & Furniture",
     price: 149.99,
     description: "Comfortable office chair for work and study.",
     image: "https://images.unsplash.com/photo-1487017159836-4e23ece2e4cf?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
