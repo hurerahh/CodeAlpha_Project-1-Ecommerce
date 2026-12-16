@@ -274,40 +274,40 @@ Below are screenshots of the completed E-Commerce application.
 
 ### Homepage
 
-![Homepage](./CodeAlpha_Project-1-Ecommerce/screenshots/homepage.png)
+![Homepage](./screenshots/homepage.png)
 
 ### Product Categories
 
-![Product Categories](./CodeAlpha_Project-1-Ecommerce/screenshots/categories.png)
+![Product Categories](./screenshots/categories.png)
 
 ### Featured Products
 
-![Featured Products](./CodeAlpha_Project-1-Ecommerce/screenshots/featured.png)
+![Featured Products](./screenshots/featured.png)
 
 ### Product Details
 
-![Product Details](./CodeAlpha_Project-1-Ecommerce/screenshots/product-details.png)
+![Product Details](./screenshots/product-details.png)
 
 ### Shopping Cart
 
-![Shopping Cart](./CodeAlpha_Project-1-Ecommerce/screenshots/cart.png)
+![Shopping Cart](./screenshots/cart.png)
 
 ### User Login
 
-![Login Page](./CodeAlpha_Project-1-Ecommerce/screenshots/login.png)
+![Login Page](./screenshots/login.png)
 
 ### User Registration
 
-![Registration Page](./CodeAlpha_Project-1-Ecommerce/screenshots/register.png)
+![Registration Page](./screenshots/register.png)
 
 ### Checkout
 
-![Checkout Page](./CodeAlpha_Project-1-Ecommerce/screenshots/checkout1.png)
-![Checkout Page](./CodeAlpha_Project-1-Ecommerce/screenshots/checkout2.png)
+![Checkout Page](./screenshots/checkout1.png)
+![Checkout Page](./screenshots/checkout2.png)
 
 ### Order History
 
-![Order History](./CodeAlpha_Project-1-Ecommerce/screenshots/my-orders.png)
+![Order History](./screenshots/my-orders.png)
 
 ## Learning Outcomes
 
