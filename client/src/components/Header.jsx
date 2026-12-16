@@ -73,12 +73,14 @@ function Header({ storeName }) {
             </>
           )}
 
-          <Link
-            to="/cart"
-            className="bg-blue-700 text-white px-5 py-2 rounded-lg hover:bg-blue-800 transition"
-          >
-            Cart ({cartCount})
-          </Link>
+          {isAuthenticated && (
+            <Link
+              to="/cart"
+              className="bg-blue-700 text-white px-5 py-2 rounded-lg hover:bg-blue-800 transition"
+            >
+              Cart ({cartCount})
+            </Link>
+          )}
 
         </div>
       </nav>
