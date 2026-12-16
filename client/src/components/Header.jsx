@@ -16,19 +16,37 @@ function Header({ storeName }) {
         </Link>
 
         <div className="hidden md:flex items-center gap-8 text-gray-600">
-          <Link to="/" className="hover:text-blue-700">Home</Link>
-          <Link to="/#categories" className="hover:text-blue-700">Categories</Link>
-          <Link to="/#products" className="hover:text-blue-700">Products</Link>
-          <Link to="/#contact" className="hover:text-blue-700">Contact</Link>
+          <Link to="/" className="hover:text-blue-700">
+            Home
+          </Link>
+
+          <Link to="/#categories" className="hover:text-blue-700">
+            Categories
+          </Link>
+
+          <Link to="/#products" className="hover:text-blue-700">
+            Products
+          </Link>
+
+          <Link to="/#contact" className="hover:text-blue-700">
+            Contact
+          </Link>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
 
           {isAuthenticated ? (
             <>
               <span className="text-gray-700 text-sm">
                 Hi, {user?.name}
               </span>
+
+              <Link
+                to="/my-orders"
+                className="text-blue-700 hover:text-blue-900 text-sm font-medium"
+              >
+                My Orders
+              </Link>
 
               <button
                 onClick={logout}
@@ -39,11 +57,17 @@ function Header({ storeName }) {
             </>
           ) : (
             <>
-              <Link to="/login" className="text-blue-700 hover:underline">
+              <Link
+                to="/login"
+                className="text-blue-700 hover:underline"
+              >
                 Login
               </Link>
 
-              <Link to="/register" className="text-blue-700 hover:underline">
+              <Link
+                to="/register"
+                className="text-blue-700 hover:underline"
+              >
                 Register
               </Link>
             </>

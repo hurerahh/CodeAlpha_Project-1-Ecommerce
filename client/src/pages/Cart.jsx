@@ -153,12 +153,12 @@ function Cart() {
               </span>
             </div>
 
-            <button
-              disabled
-              className="w-full mt-6 bg-blue-700 text-white py-3 rounded-lg opacity-60 cursor-not-allowed"
-            >
-              Checkout (Coming Soon)
-            </button>
+            <Link
+  to="/checkout"
+  className="block w-full mt-6 bg-blue-700 text-white text-center py-3 rounded-lg hover:bg-blue-800"
+>
+  Proceed to Checkout
+</Link>
 
             <Link
               to="/"

@@ -14,6 +14,10 @@ import { AuthProvider } from "./context/AuthContext";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 
+import Checkout from "./pages/Checkout";
+
+import OrderHistory from "./pages/OrderHistory";
+
 function App() {
   return (
     <AuthProvider>
@@ -33,6 +37,10 @@ function App() {
 
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
+
+            <Route path="/checkout" element={<Checkout />} />
+
+            <Route path="/my-orders" element={<OrderHistory />} />
 
             <Route
               path="*"
