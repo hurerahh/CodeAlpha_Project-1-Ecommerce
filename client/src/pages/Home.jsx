@@ -115,7 +115,7 @@ function Home() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+        <div className="grid w-full min-w-0 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {categories.map((category) => (
             <CategoryCard
               key={category.id}
@@ -126,8 +126,8 @@ function Home() {
       </section>
 
       {/* Products Section */}
-      <section id="products" className="bg-gray-50 py-16">
-        <div className="bg-gray-50 py-16 scroll-mt-24">
+      <section id="products" className="bg-gray-50 py-15 scroll-mt-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12">
           <div className="text-center mb-10">
             <h2 className="text-3xl font-bold text-gray-900">
               Featured Products
