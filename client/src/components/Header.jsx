@@ -1,11 +1,18 @@
 
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import { useAuth } from "../context/AuthContext";
 
 function Header({ storeName }) {
+  const navigate = useNavigate();
+
   const { cartCount } = useCart();
   const { user, isAuthenticated, logout } = useAuth();
+
+  const handleLogout = () => {
+    logout();
+    navigate("/");
+  };
 
   return (
     <header className="bg-white shadow-sm sticky top-0 z-50">
@@ -49,7 +56,7 @@ function Header({ storeName }) {
               </Link>
 
               <button
-                onClick={logout}
+                onClick={handleLogout}
                 className="text-red-600 hover:text-red-800 text-sm"
               >
                 Logout
